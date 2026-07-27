@@ -68,7 +68,7 @@ h1{
   user-select:none;
   z-index:20;            /* ✅ 클릭 안 막히게 */
   pointer-events:auto;   /* ✅ 클릭 안 막히게 */
-  transition: transform .15s ease;
+  transition: transform .15s ease, left .2s ease, top .2s ease; /* 위치 이동 시 부드러운 애니메이션 살짝 추가 */
 }
 
 .btn:active{ transform:scale(.98); }
@@ -144,14 +144,21 @@ h1{
     }
   }
 
+  // ✅ 화면 전체 범위로 도망치는 함수
   function moveNo(){
+    // 화면 전체를 돌아다니기 위해 fixed 좌표계로 변경
+    noBtn.style.position = "fixed";
+
     const w = noBtn.offsetWidth || 120;
     const h = noBtn.offsetHeight || 48;
-    const maxX = btnArea.clientWidth - w;
-    const maxY = btnArea.clientHeight - h;
+    const padding = 20; // 화면 가장자리에 딱 붙지 않게 여백 지정
 
-    const x = Math.max(0, Math.random()*maxX);
-    const y = Math.max(0, Math.random()*maxY);
+    // 브라우저 창 전체 크기 기준 계산
+    const maxX = window.innerWidth - w - padding;
+    const maxY = window.innerHeight - h - padding;
+
+    const x = Math.max(padding, Math.random() * maxX);
+    const y = Math.max(padding, Math.random() * maxY);
 
     noBtn.style.left = x + "px";
     noBtn.style.top  = y + "px";
